@@ -13,18 +13,21 @@ export const METH_NOARGS = 0x0004;
 export const PyCFunctionWithKeywords = CFUNCTYPE(c_void_p, c_void_p, c_void_p, c_void_p);
 
 export class PyMethodDef extends Structure {
+  // A PyCFunctionWithKeywords address (a callback's .pointer): as in CPython,
+  // a CFUNCTYPE field takes only function pointer instances, c_void_p an address.
   static _fields_ = [
     ["ml_name", c_char_p],
-    ["ml_meth", PyCFunctionWithKeywords],
+    ["ml_meth", c_void_p],
     ["ml_flags", c_int],
     ["ml_doc", c_char_p],
   ];
 }
 
 export class PyCFunctionMethodDef extends Structure {
+  // A PyCFunction (self, args) address; see PyMethodDef.
   static _fields_ = [
     ["ml_name", c_char_p],
-    ["ml_meth", CFUNCTYPE(c_void_p, c_void_p, c_void_p)],
+    ["ml_meth", c_void_p],
     ["ml_flags", c_int],
     ["ml_doc", c_char_p],
   ];
